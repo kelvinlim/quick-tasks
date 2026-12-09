@@ -162,6 +162,7 @@ export class TwoChoicePlugin {
       bindFastTap(button, (detail) => {
         if (done) return;
         done = true;
+        // The next screen's button can sit on this spot. Record it before the trial ends.
         noteRemovedControl(button);
         const response = Number(button.dataset.choice);
         this.jsPsych.finishTrial({

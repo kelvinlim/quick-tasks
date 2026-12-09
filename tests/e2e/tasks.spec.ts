@@ -37,17 +37,41 @@ async function tapInstruction(frame: FrameLocator, page: Page, times: number): P
   }
 }
 
+async function cellState(frame: FrameLocator, label: string): Promise<"responded" | "open" | "gone"> {
+  return frame.locator("body").evaluate((body, wanted) => {
+    if ((body.ownerDocument.body.innerText || "").includes("You took")) return "gone";
+    const cells = Array.from(body.ownerDocument.querySelectorAll<HTMLElement>("div"));
+    const cell = cells.find(
+      (node) =>
+        node.className.includes("jspsych-btn-grid") && (node.textContent || "").trim() === wanted,
+    );
+    if (!cell) return "gone";
+    return cell.className.includes("responded") ? "responded" : "open";
+  }, label);
+}
+
 async function tapCell(frame: FrameLocator, label: string): Promise<void> {
-  const cells = frame.locator(".jspsych-btn-grid");
-  const count = await cells.count();
-  for (let i = 0; i < count; i++) {
-    const text = (await cells.nth(i).innerText()).trim();
-    if (text === label) {
-      await cells.nth(i).tap();
-      return;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const state = await cellState(frame, label);
+    if (state === "responded" || state === "gone") return;
+    const cells = frame.locator(".jspsych-btn-grid");
+    const count = await cells.count();
+    let index = -1;
+    for (let i = 0; i < count; i++) {
+      if ((await cells.nth(i).innerText()).trim() === label) {
+        index = i;
+        break;
+      }
     }
+    if (index < 0) {
+      if ((await cellState(frame, label)) !== "open") return;
+      break;
+    }
+    await cells.nth(index).tap({ timeout: 5000 });
   }
-  throw new Error(`No grid cell with text ${JSON.stringify(label)}`);
+  if ((await cellState(frame, label)) === "open") {
+    throw new Error(`Tap did not register on cell ${JSON.stringify(label)}`);
+  }
 }
 
 test("grid trails responds to taps, ignores slides, and saves decoder fields", async ({ page }, testInfo) => {

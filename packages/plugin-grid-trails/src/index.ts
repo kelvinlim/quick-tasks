@@ -1,5 +1,5 @@
 import { JsPsych, ParameterType } from "jspsych";
-import { bindFastTap, CELL_SIZE, GRID_SIZE, RT_CLOCK, RT_EVENT } from "@quick-tasks/core";
+import { bindFastTap, CELL_SIZE, GRID_SIZE, noteRemovedControl, RT_CLOCK, RT_EVENT } from "@quick-tasks/core";
 
 export type CellValue = number | string;
 
@@ -104,7 +104,10 @@ export class TrailsPlugin {
           cell.className = "jspsych-btn-grid-responded";
           timeRT.push(clickTime);
           if (message) message.textContent = "";
-          if (nResponse === correct.length) end(detail.tapTime);
+          if (nResponse === correct.length) {
+            noteRemovedControl(cell);
+            end(detail.tapTime);
+          }
         } else {
           missBoxValue.push(boxValue);
           missExpectedValue.push(expectedValue);

@@ -1,5 +1,5 @@
 import { JsPsych, ParameterType } from "jspsych";
-import { bindFastTap, CELL_SIZE, GRID_SIZE, RT_CLOCK, RT_EVENT } from "@quick-tasks/core";
+import { bindFastTap, CELL_SIZE, GRID_SIZE, noteRemovedControl, RT_CLOCK, RT_EVENT } from "@quick-tasks/core";
 
 export type Coord = [number, number];
 
@@ -182,6 +182,7 @@ export class RecallPlugin {
     bindFastTap(continueBtn, (detail) => {
       if (ended) return;
       ended = true;
+      noteRemovedControl(continueBtn);
       const stimuli: number[] = [];
       const distance: Array<number | null> = [];
       let accuracy = 0;
