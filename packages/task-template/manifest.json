@@ -1,0 +1,15 @@
+{
+  "id": "template",
+  "version": "1.0.0",
+  "title": "Template task",
+  "estimated_duration_sec": 15,
+  "bundle": "template.js",
+  "entry": "task.html",
+  "protocol_version": 1,
+  "params_schema": { "type": "object", "additionalProperties": false, "properties": {} },
+  "summary_fields": ["template_done"],
+  "data_fields": ["trial_type", "rt", "rt_event", "rt_clock"],
+  "decoder_compatibility": {
+    "notes": "Example only. It is not scored by lnpi_qualtrics. Copy this package when adding a task, then point the decoder notes at the real parser."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "quick-tasks",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "render:qualtrics": "node scripts/render-qualtrics.mjs",
+    "build:packages": "npm run build --workspaces --if-present",
+    "build:assets": "npm run render:qualtrics && npm run build:packages && npm run site",
+    "site": "node scripts/assemble-site.mjs",
+    "start": "serve site -c serve.json -l tcp://127.0.0.1:4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:decoders": "python3 scripts/check_decoders.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.19.1",
+    "esbuild": "0.28.2",
+    "happy-dom": "15.11.7",
+    "jspsych": "8.4.0",
+    "serve": "14.2.8",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

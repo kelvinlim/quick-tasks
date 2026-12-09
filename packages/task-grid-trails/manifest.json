@@ -1,0 +1,44 @@
+{
+  "id": "grid-trails",
+  "version": "1.0.0",
+  "title": "Grid Trails A and B",
+  "estimated_duration_sec": 180,
+  "bundle": "grid-trails.js",
+  "entry": "task.html",
+  "protocol_version": 1,
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "summary_fields": [
+    "GridA_secs",
+    "GridA_secsinv",
+    "GridB_secs",
+    "GridB_secsinv",
+    "missDistanceMean",
+    "rt_semantics"
+  ],
+  "data_fields": [
+    "trial_type",
+    "trailsType",
+    "time_elapsed",
+    "rt",
+    "timeRT",
+    "missBoxValue",
+    "missExpectedValue",
+    "missGridIndex",
+    "missExpectedGridIndex",
+    "missDistance",
+    "missTimeRT",
+    "gridSize",
+    "randomOrder",
+    "rt_event",
+    "rt_clock"
+  ],
+  "decoder_compatibility": {
+    "module": "kelvinlim/lnpi_qualtrics decoders/TrailsAB.py",
+    "trial_type": "trails",
+    "notes": "GridA_secs and GridB_secs are time_elapsed/1000 on the trails rows. That clock includes the 1000ms fullscreen delay_after and the instruction pages before each part. secsinv is 1/seconds. Rows use trailsType A and B."
+  }
+}

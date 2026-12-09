@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mock Qualtrics</title>
+  </head>
+  <body>
+    <button id="NextButton" type="button">Next</button>
+    <div id="question"></div>
+    <script>
+      window.__embedded = {};
+      window.__nextHidden = false;
+      window.__nextClicked = false;
+      window.__protocolMessages = [];
+      var params = new URLSearchParams(location.search);
+      if (params.get("short") === "1") window.__TASK_SHORT__ = true;
+      if (params.get("timeout")) window.__TASK_LOAD_TIMEOUT_MS__ = Number(params.get("timeout"));
+      var task = params.get("task") === "spatial" ? "spatial-span" : "grid-trails";
+      window.__TASK_PAGE_URL__ = "/tasks/" + task + "/1.0.0/task.html";
+      var qthis = {
+        questionId: "question",
+        hideNextButton: function () {
+          window.__nextHidden = true;
+          document.getElementById("NextButton").style.display = "none";
+        },
+        showNextButton: function () {
+          window.__nextHidden = false;
+          document.getElementById("NextButton").style.display = "";
+        },
+        clickNextButton: function () {
+          window.__nextClicked = true;
+        }
+      };
+      window.Qualtrics = {
+        SurveyEngine: {
+          addOnload: function (fn) { fn.call(qthis); },
+          addOnReady: function () {},
+          addOnUnload: function () {},
+          setEmbeddedData: function (name, value) { window.__embedded[name] = value; }
+        }
+      };
+      var script = document.createElement("script");
+      script.src = "/qualtrics/" + task + ".question.js";
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

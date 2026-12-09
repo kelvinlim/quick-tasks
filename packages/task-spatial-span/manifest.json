@@ -1,0 +1,46 @@
+{
+  "id": "spatial-span",
+  "version": "1.0.0",
+  "title": "Spatial span",
+  "estimated_duration_sec": 360,
+  "bundle": "spatial-span.js",
+  "entry": "task.html",
+  "protocol_version": 1,
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "short": {
+        "type": "boolean",
+        "description": "Harness only. One set-size-3 trial after the participant skips instructions. Do not set this on a survey link."
+      },
+      "min_set_size": { "type": "integer", "minimum": 1, "maximum": 16, "default": 3 },
+      "max_set_size": { "type": "integer", "minimum": 1, "maximum": 16, "default": 5 },
+      "repetitions": { "type": "integer", "minimum": 1, "maximum": 10, "default": 2 }
+    }
+  },
+  "summary_fields": [
+    "SpatialSpan3_perc_accuracy",
+    "SpatialSpan4_perc_accuracy",
+    "SpatialSpan5_perc_accuracy",
+    "rt_semantics"
+  ],
+  "data_fields": [
+    "trial_type",
+    "set_size",
+    "accuracy",
+    "recall",
+    "stimuli",
+    "distance",
+    "timeRT",
+    "rt",
+    "rt_event",
+    "rt_clock",
+    "time_elapsed"
+  ],
+  "decoder_compatibility": {
+    "module": "kelvinlim/lnpi_qualtrics decoders/SpatialSpan.py",
+    "trial_type": "spatial-span-recall",
+    "notes": "Percent accuracy is mean(accuracy) / set_size for set sizes 3, 4, and 5. accuracy is the count of positions recalled in the right order, not 0/1. Practice recalls stay in the array when the participant reads the instructions. Skipping instructions omits them, which is how the previous task behaved."
+  }
+}
