@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kelvinlim.github.io/quick-tasks/protocol.schema.json",
+  "title": "quick-tasks host protocol v1",
+  "description": "Messages exchanged between a host page and a task iframe via window.postMessage. See docs/PROTOCOL.md.",
+  "oneOf": [
+    { "$ref": "#/$defs/taskConfig" },
+    { "$ref": "#/$defs/taskReady" },
+    { "$ref": "#/$defs/taskProgress" },
+    { "$ref": "#/$defs/taskComplete" },
+    { "$ref": "#/$defs/taskError" }
+  ],
+  "$defs": {
+    "taskConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "protocol_version", "task"],
+      "properties": {
+        "type": { "const": "TASK_CONFIG" },
+        "protocol_version": { "const": 1 },
+        "task": { "type": "string", "minLength": 1 },
+        "params": { "type": "object" },
+        "participant_id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "locale": { "type": "string" }
+      }
+    },
+    "taskReady": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "protocol_version", "task", "task_version"],
+      "properties": {
+        "type": { "const": "TASK_READY" },
+        "protocol_version": { "const": 1 },
+        "task": { "type": "string" },
+        "task_version": { "type": "string" }
+      }
+    },
+    "taskProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "protocol_version", "task", "pct"],
+      "properties": {
+        "type": { "const": "TASK_PROGRESS" },
+        "protocol_version": { "const": 1 },
+        "task": { "type": "string" },
+        "pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "taskComplete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "protocol_version", "task", "task_version", "bundle_sha", "started_at", "ended_at", "device", "summary", "raw_data"],
+      "properties": {
+        "type": { "const": "TASK_COMPLETE" },
+        "protocol_version": { "const": 1 },
+        "task": { "type": "string" },
+        "task_version": { "type": "string" },
+        "bundle_sha": { "type": "string" },
+        "started_at": { "type": "string" },
+        "ended_at": { "type": "string" },
+        "participant_id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "device": { "type": "object" },
+        "summary": { "type": "object", "additionalProperties": { "type": "string" } },
+        "raw_data": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "taskError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "protocol_version", "task", "code", "message"],
+      "properties": {
+        "type": { "const": "TASK_ERROR" },
+        "protocol_version": { "const": 1 },
+        "task": { "type": "string" },
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@quick-tasks/task-spatial-span",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@quick-tasks/core": "1.0.0",
+    "@quick-tasks/plugin-spatial-span": "1.0.0",
+    "jspsych": "8.4.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@quick-tasks/plugin-grid-trails",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@quick-tasks/core": "1.0.0",
+    "jspsych": "8.4.0"
+  }
+}

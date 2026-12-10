@@ -1,0 +1,24 @@
+[
+  {
+    "trial_type": "trails",
+    "trailsType": "A",
+    "time_elapsed": 12500,
+    "rt": 8000,
+    "timeRT": [100, 200],
+    "missDistance": [1, 3],
+    "missBoxValue": []
+  },
+  {
+    "trial_type": "instructions",
+    "time_elapsed": 1000
+  },
+  {
+    "trial_type": "trails",
+    "trailsType": "B",
+    "time_elapsed": 24000,
+    "rt": 9000,
+    "timeRT": [150],
+    "missDistance": [],
+    "missBoxValue": ["x"]
+  }
+]

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>quick-tasks host</title>
+    <style>
+      body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+      header { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ddd; }
+      iframe { width: 100%; height: calc(100dvh - 120px); border: 0; }
+      pre { margin: 0; padding: 8px 12px; max-height: 72px; overflow: auto; background: #f6f6f6; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <label>Task
+        <select id="task">
+          <option value="grid-trails">Grid Trails</option>
+          <option value="spatial-span">Spatial span</option>
+          <option value="template">Template</option>
+        </select>
+      </label>
+      <span id="status">Waiting for the task.</span>
+    </header>
+    <iframe id="task-frame" title="Cognitive task" allow="fullscreen"></iframe>
+    <pre id="log"></pre>
+    <script>
+      var frame = document.getElementById("task-frame");
+      var select = document.getElementById("task");
+      var status = document.getElementById("status");
+      var log = document.getElementById("log");
+      var types = [];
+      function load() {
+        types = [];
+        status.textContent = "Loading…";
+        log.textContent = "";
+        var src = "../tasks/" + select.value + "/latest/task.html?parent_origin=" + encodeURIComponent(location.origin);
+        frame.src = src;
+      }
+      select.addEventListener("change", load);
+      window.addEventListener("message", function (event) {
+        if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+        var data = event.data;
+        if (!data || typeof data.type !== "string") return;
+        types.push(data.type);
+        status.textContent = data.type;
+        log.textContent = types.join(" → ");
+        if (data.type === "TASK_READY") {
+          frame.contentWindow.postMessage({
+            type: "TASK_CONFIG",
+            protocol_version: 1,
+            task: select.value,
+            params: {},
+            participant_id: "demo",
+            session_id: "demo",
+            locale: navigator.language || "en"
+          }, location.origin);
+        }
+        if (data.type === "TASK_COMPLETE") {
+          log.textContent = types.join(" → ") + "\n" + JSON.stringify(data.summary, null, 2);
+        }
+      });
+      load();
+    </script>
+  </body>
+</html>

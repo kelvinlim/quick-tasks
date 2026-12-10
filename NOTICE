@@ -1,0 +1,17 @@
+Grid Trails and the spatial span procedure were designed for studies run by
+Kelvin Lim. They were previously implemented in Rebecca Kazinka's
+Symmetry-Span repository (https://github.com/kelvinlim/Symmetry-Span, branch
+remove-symmetry), which is based on
+https://github.com/mahiluthra/working_memory_tests and the shortened complex
+span tasks in Oswald et al. (2014).
+
+This repository is a new TypeScript implementation written from the observed
+behavior of those tasks and from the data contract in
+https://github.com/kelvinlim/lnpi_qualtrics (decoders/TrailsAB.py and
+decoders/SpatialSpan.py). It does not include source code from Symmetry-Span.
+Instruction figures are newly drawn.
+
+Kelvin should confirm with Rebecca Kazinka before describing these ports as
+fully independent of that repository.
+
+jsPsych is a separate project (MIT) and is bundled here at the pinned version.
